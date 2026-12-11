@@ -140,21 +140,19 @@ section {
     float:left;
     margin-bottom:-90px
 }
-.content i.fa {
+.top-nav {
     position:absolute;
-    top:20px
+    top:20px;
+    left:40px;
+    right:40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center
 }
-.fa-linkedin-square {
-    right:40px
-}
-.fa-facebook-square {
-    right:87px
-}
-.fa-github-square {
-    right:134px
-}
-.fa-dot-circle-o {
-    left:40px
+.social-links {
+    display:flex;
+    align-items:center;
+    gap:16px
 }
 .fa-angle-down {
     left:40%;
