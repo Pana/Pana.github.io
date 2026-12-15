@@ -159,6 +159,28 @@ section {
     align-items:center;
     gap:16px
 }
+.sound-toggle {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:none;
+    border:none;
+    color:#fff;
+    font-size:inherit;
+    line-height:1;
+    cursor:pointer;
+    opacity:.85;
+    transition:opacity .2s ease
+}
+.sound-toggle:hover,
+.sound-toggle:focus-visible {
+    opacity:1
+}
+.sound-toggle:focus-visible {
+    outline:2px solid rgba(255,255,255,.7);
+    outline-offset:4px;
+    border-radius:4px
+}
 .fa-angle-down {
     left:40%;
     bottom:20px

@@ -18,6 +18,9 @@
                 <div class='top-nav'>
                     <a href="http://blog.pana.wang" target='_blank'><i class='fa fa-dot-circle-o fa-2x'></i></a>
                     <div class='social-links'>
+                        <button type='button' id='sound-toggle' class='sound-toggle' aria-label='Unmute video (M)' aria-pressed='false' title='Unmute (M)'>
+                            <i class='fa fa-volume-off fa-fw fa-2x' aria-hidden='true'></i>
+                        </button>
                         <a href="https://github.com/Pana" target='_blank'><i class='fa fa-github-square fa-2x'></i></a>
                     </div>
                 </div>
@@ -88,6 +91,51 @@
             this.currentTime = startTime;
           }
         });
+
+        var soundToggle = document.getElementById('sound-toggle');
+        var soundIcon = soundToggle.querySelector('i');
+
+        function updateSoundButton() {
+            var isMuted = video.muted || video.volume === 0;
+            soundToggle.setAttribute('aria-pressed', String(!isMuted));
+            soundToggle.setAttribute('aria-label', isMuted ? 'Unmute video (M)' : 'Mute video (M)');
+            soundToggle.setAttribute('title', isMuted ? 'Unmute (M)' : 'Mute (M)');
+            soundIcon.className = 'fa fa-fw fa-2x ' + (isMuted ? 'fa-volume-off' : 'fa-volume-up');
+        }
+
+        function toggleSound() {
+            var isMuted = video.muted || video.volume === 0;
+            if (isMuted) {
+                video.muted = false;
+                video.volume = 1;
+                if (video.paused) {
+                    var playPromise = video.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(function() {});
+                    }
+                }
+            } else {
+                video.muted = true;
+            }
+            updateSoundButton();
+        }
+
+        soundToggle.addEventListener('click', toggleSound);
+        video.addEventListener('volumechange', updateSoundButton);
+        document.addEventListener('keydown', function(event) {
+            if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) {
+                return;
+            }
+            var target = event.target;
+            if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+                return;
+            }
+            if (event.key === 'm' || event.key === 'M') {
+                event.preventDefault();
+                toggleSound();
+            }
+        });
+        updateSoundButton();
     </script>
 </body>
 </html>
