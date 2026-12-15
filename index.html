@@ -18,15 +18,24 @@
                 <div class='top-nav'>
                     <a href="http://blog.pana.wang" target='_blank'><i class='fa fa-dot-circle-o fa-2x'></i></a>
                     <div class='social-links'>
-                        <button type='button' id='sound-toggle' class='sound-toggle' aria-label='Unmute video (M)' aria-pressed='false' title='Unmute (M)'>
-                            <i class='fa fa-volume-off fa-fw fa-2x' aria-hidden='true'></i>
-                        </button>
                         <a href="https://github.com/Pana" target='_blank'><i class='fa fa-github-square fa-2x'></i></a>
                     </div>
                 </div>
                 <div class='caret-container'>
                     <h3>Do Something When You Are Young !</h3>
                 </div>
+                <button type='button' id='sound-toggle' class='sound-toggle' aria-label='Unmute video (M)' aria-pressed='false' title='Unmute (M)'>
+                    <svg class='sound-icon sound-icon-muted' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+                        <path d='M11 5L6 9H2v6h4l5 4V5z'/>
+                        <line x1='22' y1='9' x2='16' y2='15'/>
+                        <line x1='16' y1='9' x2='22' y2='15'/>
+                    </svg>
+                    <svg class='sound-icon sound-icon-unmuted' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+                        <path d='M11 5L6 9H2v6h4l5 4V5z'/>
+                        <path d='M15.54 8.46a5 5 0 0 1 0 7.07'/>
+                        <path d='M19.07 4.93a10 10 0 0 1 0 14.14'/>
+                    </svg>
+                </button>
             </div>
             <div class='video' aria-hidden='true'>
                 <video id='vid1' autoplay loop muted playsinline preload='auto' disablepictureinpicture>
@@ -93,14 +102,13 @@
         });
 
         var soundToggle = document.getElementById('sound-toggle');
-        var soundIcon = soundToggle.querySelector('i');
 
         function updateSoundButton() {
             var isMuted = video.muted || video.volume === 0;
+            soundToggle.classList.toggle('is-unmuted', !isMuted);
             soundToggle.setAttribute('aria-pressed', String(!isMuted));
             soundToggle.setAttribute('aria-label', isMuted ? 'Unmute video (M)' : 'Mute video (M)');
             soundToggle.setAttribute('title', isMuted ? 'Unmute (M)' : 'Mute (M)');
-            soundIcon.className = 'fa fa-fw fa-2x ' + (isMuted ? 'fa-volume-off' : 'fa-volume-up');
         }
 
         function toggleSound() {
