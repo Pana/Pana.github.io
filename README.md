@@ -57,7 +57,7 @@ The posts that start with `[Placeholder]` / `[占位]` are samples. Delete them 
 
 ### The headline video
 
-The home page plays the ISS space timelapse from the old pana.wang home page, set in `headline.video` in `src/site.config.ts`. It plays muted on a loop, with the still picture shown while it loads. Readers who turn on "reduce motion" see the still picture. Set `video` to `''` to use the picture only.
+The home page's first screen is the full-screen ISS space timelapse from the old pana.wang home page (`headline.video` in `src/site.config.ts`), with the name, tagline, sound button and menu on it. The writing starts when you scroll down. The video plays muted on a loop, with the still picture shown while it loads. Readers who turn on "reduce motion" see the still picture. Set `video` to `''` to use the picture only.
 
 ## What's where
 
@@ -87,4 +87,4 @@ To undo, revert the merge on `master` and set Source back to "Deploy from a bran
 
 ## The old home page
 
-The previous one-page site (video home page, Grunt build, fonts and old videos) is kept unchanged in `legacy/`, so nothing is lost. It is not built or deployed. Its name, tagline, GitHub and blog links, the ISS space video, the 4 to 232 second loop and the sound button now live in the new home page's headline. You can delete `legacy/` whenever you like; it holds about 35 MB of old video files.
+The previous one-page site (video home page, Grunt build, fonts and old videos) is kept unchanged in `legacy/`, so nothing is lost. It is not built or deployed. Its name, tagline, GitHub and blog links, the ISS space video, the 4 to 232 second loop and the sound button now live on the new home page, whose first screen is the same full-screen video. You can delete `legacy/` whenever you like; it holds about 35 MB of old video files.

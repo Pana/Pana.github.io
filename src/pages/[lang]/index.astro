@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Headline from '../../components/Headline.astro';
+import Hero from '../../components/Hero.astro';
 import PostList from '../../components/PostList.astro';
 import { getPosts, slugifyTag } from '../../lib/posts';
 import { langs, t, type Lang } from '../../i18n/ui';
@@ -13,9 +13,11 @@ const lang = Astro.params.lang as Lang;
 const s = t(lang);
 const posts = await getPosts(lang);
 ---
-<Base lang={lang}>
-  <Headline lang={lang} />
-  <p class="intro">{s.intro}</p>
-  <p class="topics">{s.topics} · {site.topics.map((tag) => <a href={`/${lang}/tags/${slugifyTag(tag)}/`}>#{tag}</a>)}</p>
-  <PostList lang={lang} posts={posts} />
+<Base lang={lang} home>
+  <Hero slot="hero" lang={lang} />
+  <div id="writing">
+    <p class="intro">{s.intro}</p>
+    <p class="topics">{s.topics} · {site.topics.map((tag) => <a href={`/${lang}/tags/${slugifyTag(tag)}/`}>#{tag}</a>)}</p>
+    <PostList lang={lang} posts={posts} />
+  </div>
 </Base>
