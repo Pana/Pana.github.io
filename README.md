@@ -75,16 +75,18 @@ The home page's first screen is the full-screen ISS space timelapse from the old
 
 This repository is published by GitHub Pages at pana.wang. `public/CNAME` keeps the custom domain.
 
-The site is built by `.github/workflows/deploy.yml` on every push to `master`. Before the first deploy, open the repository's Settings > Pages and set **Source** to **GitHub Actions**. Until that is set, Pages keeps serving the files of `master` as they are, and after this branch is merged `master` has no `index.html` at the top, so the live site would break.
+The site is built by `.github/workflows/deploy.yml` on every push to `master`. Before the first deploy, open the repository's Settings > Pages and set **Source** to **GitHub Actions**. Until that is set, Pages keeps serving the old one-page site from the top of `master` (see below), so nothing breaks, but the new blog doesn't show either.
 
 Order that keeps pana.wang working:
 
 1. Settings > Pages > Source: GitHub Actions. Check that the custom domain still says `pana.wang`.
-2. Merge this branch into `master`. The workflow builds the site and deploys it.
-3. Open pana.wang and check the home page, a post and the language switch.
+2. In the Actions tab, run "Deploy to GitHub Pages" (or push any change to `master`).
+3. Open pana.wang and check the home page and the language switch.
 
 To undo, revert the merge on `master` and set Source back to "Deploy from a branch" (`master`, `/ (root)`).
 
 ## The old home page
 
-The previous one-page site (video home page, Grunt build, fonts and old videos) is kept unchanged in `legacy/`, so nothing is lost. It is not built or deployed. Its name, tagline, GitHub and blog links, the ISS space video, the 4 to 232 second loop and the sound button now live on the new home page, whose first screen is the same full-screen video. You can delete `legacy/` whenever you like; it holds about 35 MB of old video files.
+The previous one-page site is kept so nothing is lost. Its `index.html` and `assets/` stay at the top of the repository: while Pages is still set to "Deploy from a branch", Pages keeps serving that old page, so the live site never breaks during the switch. Once Source is GitHub Actions, only the Astro build in `dist/` is deployed and these files are ignored. The rest of the old site (Grunt build, dev page, notes) is in `legacy/`.
+
+Its name, tagline, GitHub link, the ISS space video, the 4 to 232 second loop and the sound button now live on the new home page, whose first screen is the same full-screen video.
