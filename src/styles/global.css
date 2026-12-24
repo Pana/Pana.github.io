@@ -67,7 +67,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 
 /* Home: full-screen video first screen, as on the old pana.wang */
 @font-face { font-family: 'sqmarket'; src: url('/fonts/sqmarket-thin.woff') format('woff'); font-weight: 100; font-display: swap; }
-@font-face { font-family: 'sqmarket'; src: url('/fonts/sqmarket-light.woff') format('woff'); font-weight: 300; font-display: swap; }
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; background: #000; color: #fff; font-family: sqmarket, 'Helvetica Neue', Helvetica, var(--sans); }
 .hero-media, .hero-media video, .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-media::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.2); }
@@ -81,7 +80,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .hero .theme-toggle { color: rgba(255,255,255,0.88); }
 .hero-name { position: absolute; left: 0; right: 0; top: 40%; transform: translateY(-50%); z-index: 1; margin: 0; text-align: center; font-weight: 100; font-size: clamp(76px, 14vw, 150px); line-height: 1; letter-spacing: 0.01em; }
 .hero-bottom { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.hero-tagline { margin: 0; font-weight: 300; font-size: 1.17em; text-align: center; padding: 0 72px; }
+.hero-tagline { margin: 0; font-family: var(--sans); font-weight: 500; font-size: 18px; letter-spacing: 0.02em; text-align: center; padding: 0 72px; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
 .hero-down { color: rgba(255,255,255,0.8); width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .hero-down:hover { color: #fff; }
 .sound-toggle { position: absolute; right: 40px; bottom: 32px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.88); cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
@@ -94,7 +93,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .hero-top { left: 12px; right: 12px; top: 8px; }
   .hero .site-nav { gap: 0 12px; }
   .sound-toggle { right: 16px; bottom: 24px; }
-  .hero-tagline { padding: 0 64px 0 16px; font-size: 1em; }
+  .hero-tagline { padding: 0 64px 0 16px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .sound-toggle { transition: none; } }
 .is-home #writing { padding-top: 24px; scroll-margin-top: 16px; }
