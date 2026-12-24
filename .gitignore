@@ -1,2 +1,4 @@
-node_modules
-pana.json
+node_modules/
+dist/
+.astro/
+.DS_Store

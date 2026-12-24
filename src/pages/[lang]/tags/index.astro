@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getPosts, slugifyTag } from '../../../lib/posts';
+import { langs, t, type Lang } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const counts = new Map<string, number>();
+for (const p of await getPosts(lang)) for (const tag of p.entry.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+<Base lang={lang} title={s.tags}>
+  <h1 class="page-title">{s.tags}</h1>
+  <ul class="tag-list">
+    {tags.map(([tag, n]) => <li><a href={`/${lang}/tags/${slugifyTag(tag)}/`}>#{tag}</a> <span class="muted">{n}</span></li>)}
+  </ul>
+</Base>

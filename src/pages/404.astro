@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/ui';
+const s = t('en');
+const z = t('zh');
+---
+<Base lang="en" title={s.notFound} altPath="/zh/">
+  <h1 class="page-title">{s.notFound}</h1>
+  <p class="page-desc">{s.notFoundText} <a href="/en/">pana.wang</a></p>
+  <p class="page-desc" lang="zh-CN">{z.notFoundText} <a href="/zh/">中文首页</a></p>
+</Base>

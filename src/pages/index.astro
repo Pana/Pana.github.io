@@ -1,0 +1,24 @@
+---
+// The root page sends readers to /zh/ or /en/ based on their browser language.
+import { site } from '../site.config';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name}</title>
+    <link rel="icon" type="image/png" href="/pana.png" />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL('/zh/', Astro.site)} />
+    <script is:inline>
+      var langs = navigator.languages || [navigator.language || 'en'];
+      var zh = langs.some(function (l) { return /^zh/i.test(l); });
+      location.replace(zh ? '/zh/' : '/en/');
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+  </head>
+  <body>
+    <p><a href="/en/">English</a> · <a href="/zh/">中文</a></p>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getPosts, readingMinutes, slugifyTag, type Post } from '../../../lib/posts';
+import { langs, longDate, otherLang, t, type Lang } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of langs) {
+    const posts = await getPosts(lang);
+    posts.forEach((post, i) => {
+      paths.push({
+        params: { lang, slug: post.slug },
+        props: { post, newer: posts[i - 1], older: posts[i + 1] },
+      });
+    });
+  }
+  return paths;
+}
+
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const d = post.entry.data;
+const { Content } = await render(post.entry);
+const minutes = readingMinutes(post.entry.body);
+const other = otherLang(lang);
+const contentLangAttr = post.contentLang === 'zh' ? 'zh-CN' : 'en';
+---
+<Base lang={lang} title={d.title} description={d.summary}>
+  <a class="back" href={`/${lang}/`}>{s.back}</a>
+  <article lang={post.isFallback ? contentLangAttr : undefined}>
+    <div class="post-meta">
+      <span class={`pill ${d.kind}`}>{d.kind === 'thought' ? s.thought : s.note}</span>
+      <span>{longDate(d.date, lang)} · {minutes} {s.minRead}</span>
+    </div>
+    <h1 class="post-title">{d.title}</h1>
+    {d.tags.length > 0 && (
+      <p class="tag-line">{d.tags.map((tag) => <a href={`/${lang}/tags/${slugifyTag(tag)}/`}>#{tag}</a>)}</p>
+    )}
+    {post.isFallback && <p class="fallback-note" lang={lang === 'zh' ? 'zh-CN' : 'en'}>{t(lang).onlyIn}</p>}
+    {d.cover && <img class="cover" src={d.cover} alt="" />}
+    <div class="prose"><Content /></div>
+  </article>
+
+  <div class="post-foot">
+    <span class="mono muted" style="font-size: 13px">{d.tags.map((tag) => `#${tag}`).join('  ')}</span>
+    {post.hasTranslation && <a class="other" href={`/${other}/posts/${post.slug}/`}>{s.readOther}</a>}
+  </div>
+  <nav class="pager" aria-label={lang === 'zh' ? '更多文章' : 'More posts'}>
+    <div>
+      {newer && (<><p class="label">← {s.newer}</p><a href={`/${lang}/posts/${newer.slug}/`}>{newer.entry.data.title}</a></>)}
+    </div>
+    <div class="older">
+      {older && (<><p class="label">{s.older} →</p><a href={`/${lang}/posts/${older.slug}/`}>{older.entry.data.title}</a></>)}
+    </div>
+  </nav>
+</Base>

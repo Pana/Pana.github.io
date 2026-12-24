@@ -1,0 +1,28 @@
+---
+import { groupByYear, type Post } from '../lib/posts';
+import { shortDate, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; posts: Post[] }
+const { lang, posts } = Astro.props;
+const s = t(lang);
+const years = groupByYear(posts);
+---
+{years.map((y) => (
+  <section>
+    <h2 class="year">{y.year}</h2>
+    {y.posts.map((p) => {
+      const d = p.entry.data;
+      return (
+        <article class="post-row">
+          <span class="date">{shortDate(d.date, lang)}</span>
+          <div class="body">
+            <a class="title" href={`/${lang}/posts/${p.slug}/`} lang={p.isFallback ? (p.contentLang === 'zh' ? 'zh-CN' : 'en') : undefined}>{d.title}</a>
+            {p.isFallback && <span class="lang-note">({p.contentLang === 'en' ? 'English' : '中文'})</span>}
+            {d.kind === 'note' && d.summary && <p class="excerpt">{d.summary}</p>}
+          </div>
+          <span class={`pill ${d.kind}`}>{d.kind === 'thought' ? s.thought : s.note}</span>
+        </article>
+      );
+    })}
+  </section>
+))}

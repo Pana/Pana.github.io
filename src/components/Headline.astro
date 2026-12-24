@@ -1,0 +1,67 @@
+---
+import { site } from '../site.config';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const s = t(Astro.props.lang);
+const { video, poster, loopStart, loopEnd } = site.headline;
+---
+<div class="headline">
+  {video ? (
+    <video autoplay muted loop playsinline preload="auto" disablepictureinpicture poster={poster} aria-hidden="true" data-headline-video data-start={loopStart} data-end={loopEnd}>
+      <source src={video} type="video/mp4" />
+    </video>
+  ) : (
+    <img src={poster} alt="" />
+  )}
+  <div class="scrim"></div>
+  <p>{site.tagline}</p>
+  {video && (
+    <button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false" data-label-on={s.unmute} data-label-off={s.mute} aria-label={s.unmute} title={s.unmute}>
+      <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>
+      <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+    </button>
+  )}
+</div>
+<script is:inline>
+  // Same behaviour as the old pana.wang home page: play the good part of the
+  // video on a loop, and let readers turn the sound on with the button or M.
+  (function () {
+    var v = document.querySelector('[data-headline-video]');
+    if (!v) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+    var start = Number(v.dataset.start) || 0;
+    var end = Number(v.dataset.end) || 0;
+    v.addEventListener('loadedmetadata', function () { if (start) v.currentTime = start; });
+    v.addEventListener('timeupdate', function () {
+      if ((start && v.currentTime < start) || (end && v.currentTime > end)) v.currentTime = start;
+    });
+    var btn = document.querySelector('[data-sound-toggle]');
+    if (!btn) return;
+    function update() {
+      var muted = v.muted || v.volume === 0;
+      var label = muted ? btn.dataset.labelOn : btn.dataset.labelOff;
+      btn.classList.toggle('is-unmuted', !muted);
+      btn.setAttribute('aria-pressed', String(!muted));
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+    function toggle() {
+      if (v.muted || v.volume === 0) {
+        v.muted = false; v.volume = 1;
+        if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      } else {
+        v.muted = true;
+      }
+      update();
+    }
+    btn.addEventListener('click', toggle);
+    v.addEventListener('volumechange', update);
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      var el = e.target;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+      if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggle(); }
+    });
+    update();
+  })();
+</script>

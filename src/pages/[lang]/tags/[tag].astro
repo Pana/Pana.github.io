@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts, slugifyTag, type Post } from '../../../lib/posts';
+import { langs, otherLang, t, type Lang } from '../../../i18n/ui';
+import { site } from '../../../site.config';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of langs) {
+    const posts = await getPosts(lang);
+    const otherTags = new Set((await getPosts(otherLang(lang))).flatMap((p) => p.entry.data.tags.map(slugifyTag)));
+    const tags = new Set([...posts.flatMap((p) => p.entry.data.tags), ...site.topics]);
+    for (const tag of tags) {
+      const slug = slugifyTag(tag);
+      paths.push({
+        params: { lang, tag: slug },
+        props: {
+          tag,
+          posts: posts.filter((p) => p.entry.data.tags.map(slugifyTag).includes(slug)),
+          altPath: otherTags.has(slug) || site.topics.includes(tag) ? undefined : `/${otherLang(lang)}/tags/`,
+        },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props { tag: string; posts: Post[]; altPath?: string }
+const { tag, posts, altPath } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+---
+<Base lang={lang} title={`#${tag}`} altPath={altPath}>
+  <h1 class="page-title">#{tag}</h1>
+  <p class="page-desc"><a href={`/${lang}/tags/`}>{s.allTags}</a></p>
+  <PostList lang={lang} posts={posts} />
+</Base>

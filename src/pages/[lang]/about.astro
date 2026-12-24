@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+import { langs, t, type Lang } from '../../i18n/ui';
+import { site } from '../../site.config';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const entry = (await getEntry('about', lang)) ?? (await getEntry('about', 'en'));
+const { Content } = await render(entry!);
+---
+<Base lang={lang} title={s.about} current="about">
+  <h1 class="page-title" style="margin-bottom: 16px">{s.about}</h1>
+  <div class="prose about-lead"><Content /></div>
+
+  <h2 class="section-label">{lang === 'zh' ? '其他地方' : 'Elsewhere'}</h2>
+  <div class="link-row"><span class="label">GitHub</span><a href={site.links.github}>{site.links.github.replace('https://', '')}</a></div>
+  <div class="link-row"><span class="label">{lang === 'zh' ? '旧博客' : 'Old blog'}</span><a href={site.links.oldBlog}>{site.links.oldBlog.replace('https://', '')}</a></div>
+  <div class="link-row"><span class="label">RSS</span><a href={`/${lang}/rss.xml`}>{`/${lang}/rss.xml`}</a></div>
+
+  <h2 class="section-label">{lang === 'zh' ? '关于本站' : 'This site'}</h2>
+  <p class="muted" style="margin: 0; font-size: 15px">
+    {lang === 'zh'
+      ? '纯 Markdown 文件，用 Astro 构建，中英双语，可通过 RSS 订阅。'
+      : 'Plain Markdown files, built with Astro, in English and Chinese. Subscribe by RSS.'}
+  </p>
+</Base>
