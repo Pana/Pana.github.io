@@ -14,7 +14,7 @@ const { Content } = await render(entry!);
 ---
 <Base lang={lang} title={s.about} current="about">
   <h1 class="page-title" style="margin-bottom: 16px">{s.about}</h1>
-  <div class="prose about-lead"><Content /></div>
+  {entry?.body?.trim() && <div class="prose about-lead"><Content /></div>}
 
   <h2 class="section-label">{lang === 'zh' ? '其他地方' : 'Elsewhere'}</h2>
   <div class="link-row"><span class="label">GitHub</span><a href={site.links.github}>{site.links.github.replace('https://', '')}</a></div>

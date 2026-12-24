@@ -108,6 +108,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .page-desc { margin: 0 0 8px; color: var(--muted); font-size: 16px; }
 
 /* Post list */
+.empty { margin: 32px 0; font-size: 15px; }
 .year { margin: 40px 0 6px; font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; }
 .post-row { display: flex; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); }
 .post-row .date { flex: 0 0 64px; font-family: var(--mono); font-size: 13px; color: var(--muted); }

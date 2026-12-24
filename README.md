@@ -45,13 +45,13 @@ draft: false
 
 If a post exists in only one language, the other language's site still lists it and shows it with a one-line note saying it hasn't been translated yet.
 
-The posts that start with `[Placeholder]` / `[占位]` are samples. Delete them when you write your first real post.
+The site starts with no posts. The first file you add shows up on the home page.
 
 ## Change the site itself
 
-- `src/site.config.ts`: name, tagline, headline video, links and home page topics.
-- `src/content/about/en.md` and `zh.md`: the About page (currently placeholder text).
-- `src/i18n/ui.ts`: the intro line and every interface word, in both languages.
+- `src/site.config.ts`: name, tagline, headline video, links and optional home page topic tags (none for now).
+- `src/content/about/en.md` and `zh.md`: the About page text (empty for now; the page shows only the links until you write it).
+- `src/i18n/ui.ts`: every interface word in both languages, and an optional intro line under the video (empty for now).
 - `src/styles/global.css`: colors (light and dark), fonts and spacing.
 - `public/images/headline-poster.svg`: the still picture shown before the video plays.
 

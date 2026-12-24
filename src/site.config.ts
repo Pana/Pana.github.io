@@ -23,5 +23,5 @@ export const site = {
   },
 
   // Topic tags shown under the intro on the home page.
-  topics: ['rust', 'security', 'rpc', 'ai-agents', 'zk'],
+  topics: [] as string[],
 };

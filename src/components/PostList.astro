@@ -7,6 +7,7 @@ const { lang, posts } = Astro.props;
 const s = t(lang);
 const years = groupByYear(posts);
 ---
+{posts.length === 0 && <p class="empty muted">{s.empty}</p>}
 {years.map((y) => (
   <section>
     <h2 class="year">{y.year}</h2>

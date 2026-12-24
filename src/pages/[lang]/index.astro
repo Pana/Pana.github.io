@@ -16,8 +16,8 @@ const posts = await getPosts(lang);
 <Base lang={lang} home>
   <Hero slot="hero" lang={lang} />
   <div id="writing">
-    <p class="intro">{s.intro}</p>
-    <p class="topics">{s.topics} · {site.topics.map((tag) => <a href={`/${lang}/tags/${slugifyTag(tag)}/`}>#{tag}</a>)}</p>
+    {s.intro && <p class="intro">{s.intro}</p>}
+    {site.topics.length > 0 && <p class="topics">{s.topics} · {site.topics.map((tag) => <a href={`/${lang}/tags/${slugifyTag(tag)}/`}>#{tag}</a>)}</p>}
     <PostList lang={lang} posts={posts} />
   </div>
 </Base>

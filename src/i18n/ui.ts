@@ -9,8 +9,8 @@ export function otherLang(lang: Lang): Lang {
 
 export const ui = {
   en: {
-    intro:
-      'I build developer tools for blockchains, audit Rust node code, and write here about Rust, security and AI agents.',
+    // One line under the video on the home page. Leave empty to show nothing.
+    intro: '',
     topics: 'Topics',
     thoughts: 'Thoughts',
     notes: 'Notes',
@@ -38,9 +38,10 @@ export const ui = {
     notFound: 'Page not found',
     notFoundText: 'This page does not exist. Try the home page.',
     rssDesc: 'Thoughts and notes by Pana.',
+    empty: 'No posts yet.',
   },
   zh: {
-    intro: '我为区块链开发者做工具，审计 Rust 节点代码，也在这里写关于 Rust、安全和 AI Agent 的想法与笔记。',
+    intro: '',
     topics: '话题',
     thoughts: '想法',
     notes: '笔记',
@@ -68,6 +69,7 @@ export const ui = {
     notFound: '页面不存在',
     notFoundText: '找不到这个页面，回首页看看吧。',
     rssDesc: 'Pana 的想法和笔记。',
+    empty: '还没有文章。',
   },
 } as const;
 
